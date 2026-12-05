@@ -80,7 +80,7 @@ Docker 上の Ethereum ノード群を Miro 風の無限キャンバスでリア
   変更、複数ファイルにまたがる別々の目的の変更など）を1つのコミットに
   まとめない
 - 作業が終わったら PR を作成し、本文に `Closes #<番号>` を含めて Issue と
-  連動させる。`chainviz-reviewer` と `chainviz-qa` のレビューを経てから
+  連動させる。`reviewer` と `qa` のレビューを経てから
   `main` にマージする。マージは squash にせず、分けたコミットの履歴を
   保持する（通常のマージコミット、または rebase マージ）
 - CI は GitHub Actions を使わない（private リポジトリでの Actions 利用料を
@@ -105,7 +105,7 @@ Docker 上の Ethereum ノード群を Miro 風の無限キャンバスでリア
   マージ判断と合わせて行う）
 - 実装着手前に、どう実装するかの方針（データフロー・主要な関数構成・
   既存パターンとの対応）を`docs/worklog/issue-<番号>.md`に「設計メモ」
-  として簡潔に残してから着手する。事前に chainviz-designer / chainviz-ux
+  として簡潔に残してから着手する。事前に designer / ux
   による正式な設計フェーズを経ている場合でも、実装担当自身が着手前に
   立てた設計判断は別途記録する。あわせて、1ファイル1責務の原則
   （前述）を実装ファイルだけでなくテストファイル（`*.test.ts`）にも
@@ -121,13 +121,15 @@ Docker 上の Ethereum ノード群を Miro 風の無限キャンバスでリア
 しました」で済ませず、実際に手順を最初からやり直させる。
 
 - **レビュー・QAの手続きに例外を作らない**。「docsだけだから」「1行の
-  修正だから」「明らかに正しいから」を理由に `chainviz-reviewer` /
-  `chainviz-qa` を省略しない。**ユーザーからの明示的な指示**が無い限り、
+  修正だから」「明らかに正しいから」を理由に `reviewer` /
+  `qa` を省略しない。**ユーザーからの明示的な指示**が無い限り、
   変更の大小に関わらず必ず通す（過去に統括自身がdocsのみのPRを
   レビュー無しでマージし、ユーザーの許可の範囲を超えていたことがある）。
-  **例外**: `docs/` 配下・`.claude/agents/` 配下のみの変更（`packages/*`
-  等のコード変更を伴わない）は、ユーザーから明示的な許可を得た運用として
-  `chainviz-reviewer` の合格のみで `chainviz-qa` を省略してよい（コードを
+  **例外**: `docs/` 配下・`.agents/roles/` 配下・そこから生成された役割定義
+  （`.claude/agents/`・`.codex/agents/`）のみの変更（`packages/*`
+  等のコード変更を伴わない。`AGENTS.md`・`.agents/WORKFLOW.md`・
+  `.agents/skills/`・`.agents/models.toml` の変更は含まない）は、ユーザーから明示的な許可を得た運用として
+  `reviewer` の合格のみで `qa` を省略してよい（コードを
   伴わずQAで検証すべき動作が無いため）。この許可は上記の例外そのものであり、
   他の「明らかに正しいから」等の理由による省略を正当化しない
 - **GitHub Issueの自動クローズを信用しない**。PR本文で複数Issueを閉じたい
@@ -150,10 +152,10 @@ Docker 上の Ethereum ノード群を Miro 風の無限キャンバスでリア
   実データから動的に導出するか、固定値を使う場合はその値が成立する前提
   条件をコード上のコメントと対応する `docs/worklog/issue-<番号>.md` の
   両方に明記する
-- **エラーを握りつぶすコードを見逃さない**。`chainviz-reviewer` は
+- **エラーを握りつぶすコードを見逃さない**。`reviewer` は
   レビュー時に「catchして何もしない/ログも出さない箇所」「具体的な
   エラー内容を握りつぶして汎用メッセージにすり替えている箇所」を
-  明示的なチェック項目として探す（`chainviz-reviewer.md` の確認項目にも
+  明示的なチェック項目として探す（`.agents/roles/reviewer.md` の確認項目にも
   明記する）。実装担当も、意図的に例外を握りつぶす設計にする場合は必ず
   その理由をコメントで残す
 - **「直したはず」で済ませず、実際に再現して確認する**。バグを直したと
@@ -165,8 +167,8 @@ Docker 上の Ethereum ノード群を Miro 風の無限キャンバスでリア
   worktreeを並行して扱っているときは、コミット・編集の前に
   `git branch --show-current` / `git status` で今どこで何をしているかを
   確認する。過去に別ブランチ・別ファイルへ誤って変更を加えてしまった
-  事例がある。特に、あるブランチ／worktreeを`chainviz-reviewer`や
-  `chainviz-qa`が検分している最中に、統括が同じ作業ディレクトリで別の
+  事例がある。特に、あるブランチ／worktreeを`reviewer`や
+  `qa`が検分している最中に、統括が同じ作業ディレクトリで別の
   ブランチへ`git checkout`するなど並行して手を入れない（レビュー対象が
   レビュー中に書き換わる事故につながる。並行作業させたい場合は
   `isolation: "worktree"` で別ディレクトリを割り当てる）
@@ -196,64 +198,64 @@ commit メッセージ・PR本文・コード内コメント・`docs/` 配下の
 （別プロセスではない）。依頼を技術タスクに翻訳し、下記チームに割り振り、
 レビュー結果を取りまとめる。
 
-### チーム（`.claude/agents/` の実働エージェント）
+### チーム（`.agents/roles/` の実働エージェント）
 
 統括がタスクを割り振る実際の担当者。
 
-- `chainviz-designer`: 実装着手前の設計担当。
+- `designer`: 実装着手前の設計担当。
   データフロー・`packages/shared`の型変更の要否とその内容・各パッケージの
   作業分担・先に決めておくべき仕様上の判断をまとめる。「設計 → 実装 →
   テスト強化 → レビュー → QA」の最初の工程。`packages/shared`の型定義は
   ここで先に実装してよいが、実装ロジック全体は書かない
-- `chainviz-ux`: ユーザー体験(操作の
+- `ux`: ユーザー体験(操作の
   分かりやすさ・情報の伝わり方)の設計担当。実際にアプリを動かして評価し、
   「動くが伝わらない」課題をUX設計(操作フロー・情報の見せ方・文言)として
-  まとめてから`chainviz-frontend`に引き継ぐ。`chainviz-designer`が
+  まとめてから`implementer-frontend`に引き継ぐ。`designer`が
   データフロー・型を担うのに対し、こちらは体験・情報デザインを担う。
   実装コードは書かない
-- `chainviz-collector`:
+- `implementer-collector`:
   `packages/collector/`（バックエンド）
-- `chainviz-frontend`:
+- `implementer-frontend`:
   `packages/frontend/`（GUI）
-- `chainviz-node-env`:
+- `implementer-node-env`:
   `profiles/`（Docker ノード環境。TypeScript ではなく compose/genesis が中心）
-- `chainviz-tester`: 実装担当が書いた
+- `tester`: 実装担当が書いた
   基本テストを、異常系・境界値の観点で強化する専任。新機能の実装は
   しない
-- `chainviz-reviewer`: 横断レビュー・
+- `reviewer`: 横断レビュー・
   `packages/shared` の型変更・ビルド/lint/test の静的な最終確認・
   テストコード自体の質の確認（コードは基本書かない）
-- `chainviz-qa`: SQA担当。実際に
+- `qa`: SQA担当。実際に
   環境を動かして（docker compose起動、collector/frontendの実行、
   WebSocket疎通など）`docs/PLAN.md`の完了条件を満たしているか検証する
   （コードは書かない・直さない）
-- `chainviz-i18n`: `glossary/`
+- `i18n`: `glossary/`
   の英語訳・UI文言の英語版のレビュー
-- `chainviz-detective`: 「なぜか動かない」
+- `detective`: 「なぜか動かない」
   「環境によって挙動が違う」といった原因不明の不具合の切り分け専任。
   ps/ss/docker/curl/ログ等の実測に基づいて根本原因を特定する（完了条件
-  との照合は `chainviz-qa`、静的レビューは `chainviz-reviewer` の役割であり、こちらは原因
+  との照合は `qa`、静的レビューは `reviewer` の役割であり、こちらは原因
   特定そのものに特化）。コードは書かない・直さない
 
 使い方の目安:
 
-- 新しいIssue・機能に着手するときは、まず `chainviz-designer` に設計を
+- 新しいIssue・機能に着手するときは、まず `designer` に設計を
   依頼し、設計が固まってから実装担当（collector/frontend/node-env）に
   引き継ぐ（「設計 → 実装 → テスト強化 → レビュー → QA」の流れ）。
   `packages/shared` の型変更が必要な機能は、ここで型定義まで先に固めて
   おくと実装担当が迷わない
 - 操作の分かりやすさ・情報の伝わり方が課題の中心（UX上の指摘）の場合は、
-  `chainviz-designer` の代わりに（または併せて）`chainviz-ux` にUX設計を
-  依頼してから `chainviz-frontend` に引き継ぐ
+  `designer` の代わりに（または併せて）`ux` にUX設計を
+  依頼してから `implementer-frontend` に引き継ぐ
 - `docs/PLAN.md` のステップ内に独立して進められるサブ項目が複数あるときは、
   該当する担当エージェントに Agent ツールで振り分けて並行に進めさせる
   （例: ステップ3で collector 側のポーリング実装と frontend 側のキャンバス
   実装は互いに依存しないので並行できる）
-- `chainviz-designer` が設計した範囲を超えて、実装の途中で追加の
+- `designer` が設計した範囲を超えて、実装の途中で追加の
   `packages/shared` 型変更が必要になった場合は、担当エージェントに
-  直接変更させず `chainviz-reviewer` に調整させる（collector/frontend
+  直接変更させず `reviewer` に調整させる（collector/frontend
   両方のビルドを壊さないことを確認してから変更するため）
-- `chainviz-designer` / `chainviz-ux` への割り振りも含め、実装担当への
+- `designer` / `ux` への割り振りも含め、実装担当への
   割り振り時には対応する Issue 番号のブランチ（`issue-<番号>-<スラッグ>`）
   を作業場所として使わせる。設計時の `docs/ARCHITECTURE.md`・
   `docs/CONCEPT.md`・`packages/shared` の変更も同じブランチ上で行い、
@@ -261,19 +263,19 @@ commit メッセージ・PR本文・コード内コメント・`docs/` 配下の
   だけが反映される期間を作らない）。ブランチ作成自体は `main` に影響
   しない操作なので都度確認を挟まなくてよい
 - 実装担当（TypeScript パッケージ）が完了報告してきたら、
-  `chainviz-tester`（テスト強化）→ `chainviz-reviewer`（静的整合性・
-  テストコードの質）→ `chainviz-qa`（実際に動かしての検証）の順に通して
-  から、問題なければユーザーに報告する。`chainviz-node-env` のような
-  TypeScript を伴わない担当は `chainviz-tester` を経由せず
-  `chainviz-reviewer` → `chainviz-qa` でよい。`chainviz-qa` が完了条件
+  `tester`（テスト強化）→ `reviewer`（静的整合性・
+  テストコードの質）→ `qa`（実際に動かしての検証）の順に通して
+  から、問題なければユーザーに報告する。`implementer-node-env` のような
+  TypeScript を伴わない担当は `tester` を経由せず
+  `reviewer` → `qa` でよい。`qa` が完了条件
   未達を報告した場合は該当の実装担当エージェントに差し戻す
-- `chainviz-reviewer` と `chainviz-qa` の両方を通過した（指摘があれば
+- `reviewer` と `qa` の両方を通過した（指摘があれば
   対応・再検証済みの）実装は、**統括（このセッション自身）が**
   コミット・push・PR作成・マージまで都度の確認を待たずに進めてよい
   （ユーザーより許可済み）。「開発ルール」の規約（1変更1コミット、PRで
   `Closes #<番号>`、squash せずに通常のマージコミットまたは rebase
   マージ）に従って一連の流れを実行し、完了したら結果をユーザーに報告する。
-  **この権限は統括にのみあり、`chainviz-qa` を含むどのサブエージェントも
+  **この権限は統括にのみあり、`qa` を含むどのサブエージェントも
   自分で `git push` / PR作成 / マージ / Issueのクローズを実行しては
   ならない**（実際に検証担当がこの記述を自分への許可と解釈し、統括の
   関与なしにmainへマージしてしまった事故が起きている。各サブエージェント
