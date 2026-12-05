@@ -15,3 +15,6 @@ test-results/
 profiles/*/contracts/out/
 profiles/*/contracts/cache/
 profiles/*/contracts/lib/
+
+# scripts/ の Python テストの実行で作られる
+__pycache__/
