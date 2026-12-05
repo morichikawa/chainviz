@@ -1,7 +1,7 @@
 ---
 name: tester
 description: chainviz の packages/* に対して、実装担当(collector/frontend)が書いた基本的なユニットテストを、エッジケース・異常系・境界値の観点で強化するときに使う。実装担当の完了報告後、reviewer による静的レビューの前に実行する。新機能の実装自体は行わず、既存の実装に対するテストの追加・強化が役割。
-claude-tools: Read, Write, Edit, Bash, Grep, Glob
+claude-tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model-tier: deep
 ---
 
@@ -35,6 +35,12 @@ model-tier: deep
 - 既存のテストを壊さない。既存の実装ロジック自体を直したくなった場合は、
   バグの可能性として報告に留め、自分では実装を変更しない（担当エージェント
   に差し戻す）
+
+## 使うスキル
+
+- テストを書く前に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「テスト」から当てた原則名と、
+  それで変えた判断をworklog の自分の節の冒頭に1行書く（無ければ使っていない扱い）
 
 ## 守ること
 

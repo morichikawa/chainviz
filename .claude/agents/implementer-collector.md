@@ -1,7 +1,7 @@
 ---
 name: implementer-collector
 description: chainviz の packages/collector（Docker Engine API のポーリング、ChainAdapter、ワールドステートの正規化、WebSocket サーバー、ワークベンチ RPC のロギングプロキシ）を実装・修正するときに使う。packages/collector 配下のファイルを変更するタスクで使う。packages/shared の型を参照はするが、型定義自体の変更が必要な場合は reviewer と調整する。
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 
@@ -35,6 +35,12 @@ model: sonnet
   ロギングプロキシ）
 - `profiles/` 配下のノード環境テンプレート（compose、genesis）に
   collector 側から手を入れる必要がある場合
+
+## 使うスキル
+
+- 実装方針を決める前（小さな文言修正では不要）に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「実装」から当てた原則名と、
+  それで変えた判断をworklog の実装の節の冒頭に1行書く（無ければ使っていない扱い）
 
 ## 守ること
 

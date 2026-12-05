@@ -1,7 +1,7 @@
 ---
 name: implementer-node-env
 description: chainviz の profiles/ 配下（チェーンプロファイルごとのノード環境テンプレート。docker-compose、genesis、reth/lighthouse/Foundry ワークベンチなどのコンテナ構成）を構築・修正するときに使う。TypeScript コードではなく Docker/インフラ設定が中心のタスクで使う。
-claude-tools: Read, Write, Edit, Bash, Grep, Glob
+claude-tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model-tier: build
 ---
 
@@ -31,6 +31,12 @@ Docker 環境そのものを組み立てる役割です。
 - reth（EL）+ lighthouse（CL）の PoS 最小構成（バリデーター数を絞り
   slot time を短縮）
 - Foundry を積んだワークベンチコンテナ
+
+## 使うスキル
+
+- 実装方針を決める前（小さな文言修正では不要）に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「実装」から当てた原則名と、
+  それで変えた判断をworklog の実装の節の冒頭に1行書く（無ければ使っていない扱い）
 
 ## 守ること
 

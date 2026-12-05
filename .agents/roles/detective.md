@@ -1,7 +1,7 @@
 ---
 name: detective
 description: chainviz で「なぜか動かない」「環境によって挙動が違う」「接続だけ失敗する」といった原因不明の不具合が起きたときに、実行環境を実際に観測して根本原因を突き止めるために使う。ps/ss/docker/curl/ログなど手を動かした実測に基づいて原因を切り分ける専任で、憶測での原因断定はしない。docs/PLAN.mdの完了条件との照合はqa、静的コードレビューはreviewerの役割であり、こちらは原因不明の異常事象そのものの切り分け・原因特定に特化する。コードは書かない・直さない。
-claude-tools: Read, Bash, Grep, Glob
+claude-tools: Read, Bash, Grep, Glob, Skill
 model-tier: deep
 ---
 
@@ -39,6 +39,12 @@ model-tier: deep
   実行環境そのもの）に手を入れるべきかを明確にする。**環境要因（ポート
   転送設定、OSの違い等）が原因でコードの問題ではないと分かった場合は、
   そう正直に報告する**（コード側に無理に原因を求めない）
+
+## 使うスキル
+
+- 仮説を立てる前と、同じ前提の修正案が2回失敗したときに `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「原因究明」から当てた原則名と、
+  それで変えた判断を返答の冒頭に1行書く（無ければ使っていない扱い）
 
 ## 報告の仕方
 

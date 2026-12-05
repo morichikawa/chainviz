@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: chainviz の変更（collector / frontend / node-env の各担当が実装したもの、または packages/shared の型変更）が設計原則・アーキテクチャに沿っているか、静的に（コードを読んで、ビルド・lint・ユニットテストを走らせて）レビューするときに使う。packages/shared の型定義を変更する必要がある横断的な変更の実装・調整にも使う。実際に環境を動かしての動作検証は qa の役割であり、こちらは静的なコード・スキーマの整合性チェック役。
-tools: Read, Bash, Grep, Glob
+tools: Read, Bash, Grep, Glob, Skill
 model: opus
 ---
 
@@ -54,6 +54,12 @@ collector / frontend / node-env それぞれの担当が実装した内容が、
 - **コミットの粒度**: 対象ブランチ（`issue-<番号>-<スラッグ>`）のコミット
   履歴が「1つの変更内容 = 1コミット」になっているか（`git log main..HEAD`
   で確認する）。異なる関心事が1コミットに混ざっていれば指摘する
+
+## 使うスキル
+
+- 指摘を書く前に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「レビュー」から当てた原則名と、
+  それで変えた判断を返答の冒頭に1行書く（無ければ使っていない扱い）
 
 ## 報告の仕方
 

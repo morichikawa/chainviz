@@ -29,6 +29,12 @@ developer_instructions = '''
   WebSocket クライアント）
 - `glossary/` 配下の用語データ（コンテンツ追加はここが担当）
 
+## 使うスキル
+
+- 実装方針を決める前（小さな文言修正では不要）に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「実装」から当てた原則名と、
+  それで変えた判断をworklog の実装の節の冒頭に1行書く（無ければ使っていない扱い）
+
 ## 守ること
 
 - フロントは Docker やノードに直接触れない。Collector 経由の WebSocket

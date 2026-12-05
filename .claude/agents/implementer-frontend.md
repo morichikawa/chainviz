@@ -1,7 +1,7 @@
 ---
 name: implementer-frontend
 description: chainviz の packages/frontend（React Flow の無限キャンバス、ノード/ワークベンチ/ウォレットのカード表示、用語解説UI、i18n、レイアウト永続化、collector との WebSocket 接続）を実装・修正するときに使う。packages/frontend 配下のファイルを変更するタスクで使う。packages/shared の型を参照はするが、型定義自体の変更が必要な場合は reviewer と調整する。
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, Skill
 model: sonnet
 ---
 
@@ -33,6 +33,12 @@ model: sonnet
   カード表示、用語解説（インライン + パネル）、i18n、レイアウト永続化、
   WebSocket クライアント）
 - `glossary/` 配下の用語データ（コンテンツ追加はここが担当）
+
+## 使うスキル
+
+- 実装方針を決める前（小さな文言修正では不要）に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「実装」から当てた原則名と、
+  それで変えた判断をworklog の実装の節の冒頭に1行書く（無ければ使っていない扱い）
 
 ## 守ること
 

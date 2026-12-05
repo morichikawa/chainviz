@@ -44,6 +44,12 @@ developer_instructions = '''
   何を決定済みとして前提にしてよいか、何がまだ決まっていないので実装時に
   判断してよいか
 
+## 使うスキル
+
+- 設計案を書く前に `pstack-principles` を使う（Skill ツール。無ければ
+  `.agents/skills/pstack-principles/SKILL.md` を読む）。索引の「設計」から当てた原則名と、
+  それで変えた判断を設計メモの冒頭に1行書く（無ければ使っていない扱い）
+
 ## 守ること
 
 - 実装ロジック全体（collector/frontendの具体的な処理）は書かない。設計・
