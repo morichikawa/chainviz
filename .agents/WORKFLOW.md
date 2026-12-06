@@ -88,18 +88,6 @@ Issue化する（ステップ単位でまとめて1 Issue にはしない）。�
 GitHub の milestone に対応させる。担当パッケージに応じて
 `node-env` / `collector` / `frontend` / `shared` ラベルを付ける。
 
-## 横断ナレッジの記録
-
-- Issueのレビュー・QAを通過してマージする際、**統括が** 対応する
-  `docs/worklog/issue-<番号>.md` を確認し、chainviz固有の詳細（型名・
-  Issue番号・ファイルパス等）を除いても一般化できる技術的知見（ハマり
-  どころ・ライブラリの非自明な挙動・LLMが開発時に躓きやすいパターン等）が
-  あれば、Obsidian vault `llm_knowledge`（MCPサーバー `obsidian`、
-  `mcp__obsidian__*` ツール）にも記録する。カテゴリ分け・記録方針は
-  `~/.claude/CLAUDE.md`（グローバル設定）に従う。実装担当エージェントは
-  この記録を自分で行わない（レビュー・QA前の情報は未確定なため、統括が
-  マージ判断と合わせて行う）
-
 ## worktree の後始末
 
 過去に`/home/zoe/workspace/`直下（`chainviz`のクローンと同階層）に
