@@ -1,0 +1,19 @@
+# 役割の格（model-tier）→ サービス別のモデル。モデル名を書くのはこのファイルだけ。
+# 編集後: python3 scripts/sync-agent-defs.py
+# 割り当ての理由・昇格・見直し手順: .agents/WORKFLOW.md「モデル配分と消費の計測」
+# effort を省くと出力しない（各ツールの既定）。サービスの行を省くと model も出さない（親を継承）。
+
+# 設計・UX・レビュー・原因究明・QA（判断の誤りが後の工程に波及する）
+[tiers.deep]
+claude = { model = "opus" }
+codex = { model = "gpt-6.2-sol", effort = "high" }
+
+# 実装（方針が決まっていて往復が多い）
+[tiers.build]
+claude = { model = "sonnet" }
+codex = { model = "gpt-6.2-sol", effort = "medium" }
+
+# 役割の定義には使わない。統括が昇格するときに呼び出しで指定する。
+[escalation]
+claude = { model = "fable", effort = "high" }
+codex = { model = "gpt-6.2-astra", effort = "high" }
