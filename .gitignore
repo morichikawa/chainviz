@@ -18,3 +18,7 @@ profiles/*/contracts/lib/
 
 # scripts/ の Python テストの実行で作られる
 __pycache__/
+
+# Claude Code の個人用の設定と作業用 worktree
+.claude/settings.local.json
+.claude/worktrees/
