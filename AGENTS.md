@@ -12,6 +12,8 @@ Docker 上の Ethereum ノード群を Miro 風の無限キャンバスでリア
 同じ変更で直す。既存の決定の原典は `docs/CONCEPT.md` のまま。
 コードのコメントや過去の記録にある「CLAUDE.md「…」」は、本ファイルの同名の
 節を指す。
+同じく旧役割名 `chainviz-<役割>` は `<役割>`（collector・frontend・node-env は
+`implementer-<役割>`）を指す。
 
 作業の進行順序は `docs/PLAN.md` に従う（ステップ・サブ項目がチェックボックスで
 管理されている。作業を完了したらその場でチェックを付け、未チェックの中で
