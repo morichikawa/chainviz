@@ -182,42 +182,22 @@ commit メッセージ・PR本文・コード内コメント・`docs/` 配下の
 
 ### チーム（`.agents/roles/` の実働エージェント）
 
-統括がタスクを割り振る実際の担当者。
+統括がタスクを割り振る実際の担当者。各役割の読むもの・やること・権限の正本は
+`.agents/roles/<役割>.md`（サブエージェント機能の無い使い方では、その役割を
+担うときに該当ファイルを読んで従う）。
 
-- `designer`: 実装着手前の設計担当。
-  データフロー・`packages/shared`の型変更の要否とその内容・各パッケージの
-  作業分担・先に決めておくべき仕様上の判断をまとめる。「設計 → 実装 →
-  テスト強化 → レビュー → QA」の最初の工程。`packages/shared`の型定義は
-  ここで先に実装してよいが、実装ロジック全体は書かない
-- `ux`: ユーザー体験(操作の
-  分かりやすさ・情報の伝わり方)の設計担当。実際にアプリを動かして評価し、
-  「動くが伝わらない」課題をUX設計(操作フロー・情報の見せ方・文言)として
-  まとめてから`implementer-frontend`に引き継ぐ。`designer`が
-  データフロー・型を担うのに対し、こちらは体験・情報デザインを担う。
-  実装コードは書かない
-- `implementer-collector`:
-  `packages/collector/`（バックエンド）
-- `implementer-frontend`:
-  `packages/frontend/`（GUI）
-- `implementer-node-env`:
-  `profiles/`（Docker ノード環境。TypeScript ではなく compose/genesis が中心）
-- `tester`: 実装担当が書いた
-  基本テストを、異常系・境界値の観点で強化する専任。新機能の実装は
-  しない
-- `reviewer`: 横断レビュー・
-  `packages/shared` の型変更・ビルド/lint/test の静的な最終確認・
-  テストコード自体の質の確認（コードは基本書かない）
-- `qa`: SQA担当。実際に
-  環境を動かして（docker compose起動、collector/frontendの実行、
-  WebSocket疎通など）`docs/PLAN.md`の完了条件を満たしているか検証する
-  （コードは書かない・直さない）
-- `i18n`: `glossary/`
-  の英語訳・UI文言の英語版のレビュー
-- `detective`: 「なぜか動かない」
-  「環境によって挙動が違う」といった原因不明の不具合の切り分け専任。
-  ps/ss/docker/curl/ログ等の実測に基づいて根本原因を特定する（完了条件
-  との照合は `qa`、静的レビューは `reviewer` の役割であり、こちらは原因
-  特定そのものに特化）。コードは書かない・直さない
+| 役割 | 担当範囲 | コードを書くか | model-tier |
+| --- | --- | --- | --- |
+| `designer` | 実装着手前の設計（データフロー・`packages/shared` の型・作業分担・仕様判断） | `packages/shared` の型定義のみ | deep |
+| `ux` | 操作の分かりやすさ・情報の伝わり方の設計。`implementer-frontend` に引き継ぐ | 書かない | deep |
+| `implementer-collector` | `packages/collector/`（バックエンド） | 書く | build |
+| `implementer-frontend` | `packages/frontend/`（GUI） | 書く | build |
+| `implementer-node-env` | `profiles/`（Docker ノード環境。compose/genesis が中心） | 書く | build |
+| `tester` | 実装担当が書いた基本テストを異常系・境界値で強化（新機能の実装はしない） | テストのみ | deep |
+| `reviewer` | 横断レビュー・`packages/shared` の型変更・build/lint/test の静的な最終確認・テストの質 | 原則書かない（`packages/shared` の型更新を除く） | deep |
+| `qa` | SQA。実際に環境を動かして `docs/PLAN.md` の完了条件を検証 | 書かない・直さない | deep |
+| `i18n` | `glossary/` の英語訳・UI 文言の英語版のレビュー | `glossary/` の英語訳のみ | build |
+| `detective` | 原因不明の不具合の切り分け・実測に基づく根本原因の特定 | 書かない・直さない | deep |
 
 ### 統括だけが読むもの
 
