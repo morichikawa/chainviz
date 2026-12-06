@@ -1,29 +1,87 @@
 #!/usr/bin/env bash
 # push前にローカルで lint / build / test を実行し、失敗したら push を止める。
 # 有効化: git config core.hooksPath .githooks (新しいクローンでは1回だけ実行が必要)
+#
+# 実環境を必要とするE2Eテストはここに含めない(数分〜数十分かかり、フックを
+# 迂回する動機を作ってしまうため)。docs/CONTRIBUTING.md「E2E(結合)テスト」参照。
 
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root" || exit 1
 
-echo "pre-push: pnpm lint && pnpm build && pnpm test を実行します..." >&2
+# プロジェクトのコマンドに置き換える (例: pnpm lint / npm run build / cargo test)
+LINT_CMD="pnpm lint"
+BUILD_CMD="pnpm build"
+TEST_CMD="pnpm test"
 
-if ! pnpm lint; then
-    echo "" >&2
-    echo "エラー: pnpm lint が失敗しました。push を中止します。" >&2
-    exit 1
+# テンプレートのプレースホルダが残っていると、eval が
+# "syntax error near unexpected token" という原因の分からないエラーで
+# 落ちる。先に検出して、何をすべきかを明示する。
+for var in LINT_CMD BUILD_CMD TEST_CMD; do
+    case "${!var}" in
+        *'<'*'>'*)
+            echo "" >&2
+            echo "エラー: .githooks/pre-push がテンプレートのままです。" >&2
+            echo "" >&2
+            echo "  $var が \"${!var}\" のままになっています。" >&2
+            echo "  .githooks/pre-push を開き、LINT_CMD / BUILD_CMD / TEST_CMD を" >&2
+            echo "  このプロジェクトの実際のコマンドに置き換えてください。" >&2
+            echo "" >&2
+            echo "  例:  LINT_CMD=\"pnpm lint\"" >&2
+            echo "       BUILD_CMD=\"pnpm build\"" >&2
+            echo "       TEST_CMD=\"pnpm test\"" >&2
+            echo "" >&2
+            echo "  このチェックを一時的に飛ばす場合は git push --no-verify。" >&2
+            echo "" >&2
+            exit 1
+            ;;
+    esac
+done
+
+# AGENTS.md が大きすぎると Codex が既定の上限（32 KiB）で読み込みを打ち切り、
+# 末尾の規約が黙って欠ける。規約は追記で育つので、超えた時点で止める。
+agents_limit=32768
+if [ -f AGENTS.md ]; then
+    agents_size=$(wc -c < AGENTS.md)
+    if [ "$agents_size" -gt "$agents_limit" ]; then
+        echo "" >&2
+        echo "エラー: AGENTS.md が ${agents_size} バイトあり、上限 ${agents_limit} を超えています。" >&2
+        echo "  Codex は既定で 32 KiB を超えた分を読み込まないため、末尾の規約が効かなくなります。" >&2
+        echo "  統括だけが読む内容を .agents/WORKFLOW.md へ移すなどして削ってください。" >&2
+        echo "" >&2
+        exit 1
+    fi
 fi
 
-if ! pnpm build; then
-    echo "" >&2
-    echo "エラー: pnpm build が失敗しました。push を中止します。" >&2
-    exit 1
+# エージェント定義・スキルのリンクが正本（.agents/）とズレていないか。生成物を
+# 直接編集した・正本を直して再生成し忘れた、を push 前に止める。
+if [ -f scripts/sync-agent-defs.py ]; then
+    if ! python3 scripts/sync-agent-defs.py --check; then
+        exit 1
+    fi
 fi
 
-if ! pnpm test; then
-    echo "" >&2
-    echo "エラー: pnpm test が失敗しました。push を中止します。" >&2
-    exit 1
+# docs/worklog/ の見出し・要約・ファイル名の番号の書き漏れを止める。要約が無いと
+# 索引（grep）から見つからなくなり、書式は人が見ても抜けやすい（docs/WORKLOG.md）。
+if [ -f scripts/check-worklog.py ]; then
+    if ! python3 scripts/check-worklog.py; then
+        exit 1
+    fi
 fi
+
+# 節約の見直し時期の通知（push は止めない）。Claude Code 以外でも目に入るようにする。
+if [ -f scripts/measure-context.py ]; then
+    python3 scripts/measure-context.py nudge >&2 || true
+fi
+
+echo "pre-push: $LINT_CMD && $BUILD_CMD && $TEST_CMD を実行します..." >&2
+
+for step in "$LINT_CMD" "$BUILD_CMD" "$TEST_CMD"; do
+    if ! eval "$step"; then
+        echo "" >&2
+        echo "エラー: $step が失敗しました。push を中止します。" >&2
+        exit 1
+    fi
+done
 
 echo "pre-push: すべて成功しました。push を続行します。" >&2
 exit 0

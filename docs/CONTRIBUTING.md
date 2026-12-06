@@ -32,6 +32,9 @@ git config core.hooksPath .githooks
 `core.hooksPath` はgitがバージョン管理しない設定(`.git/config`内)のため、
 クローンごとに実行が必要。
 
+`pre-push` フックは Python のスクリプトも実行するため、python3 3.11 以上が
+必要。
+
 ## ブランチ運用
 
 `main` 上で直接作業しない。GitHub Issue 1つにつきブランチを1つ切る。
@@ -57,6 +60,14 @@ pnpm lint && pnpm build && pnpm test
 ```
 
 を自動実行し、失敗すると push 自体が中止される。
+
+その前に次の検査もする。
+
+- `AGENTS.md` が 32768 バイトを超えていたら中止する(Codex が既定の上限で
+  読み込みを打ち切るため)
+- `python3 scripts/sync-agent-defs.py --check` で、生成した役割定義とスキルの
+  リンクが正本(`.agents/`)とずれていたら中止する
+- 指示ファイルの節約の見直し時期なら通知する(push は止めない)
 
 ## E2E(結合)テスト
 
