@@ -16,7 +16,7 @@ sync-docs スキルで確認する。
   - [x] モノレポツールの選定（pnpm workspace を第一候補） → pnpm workspace で決定
   - [x] パッケージ分割の確定（最低限: `shared`（ワールドステートの型・スキーマ）
         / `collector` / `frontend`） → この3分割で決定
-  - [x] 各パッケージ内のフォルダ構成（ドメイン単位。CLAUDE.md の方針に従う）
+  - [x] 各パッケージ内のフォルダ構成（ドメイン単位。AGENTS.md の方針に従う）
         → `docs/ARCHITECTURE.md` §1 参照
 - [x] **0-2. ワールドステートのスキーマ設計**
   - [x] エンティティの列挙と型定義（ノード、ワークベンチ、ウォレット、
@@ -59,7 +59,7 @@ sync-docs スキルで確認する。
 
 GitHub: [milestone](https://github.com/morichikawa/chainviz/milestone/1)
 
-**実装(chainviz-node-env 担当)**: #1〜#3 は1つの環境を組み立てる不可分な
+**実装(implementer-node-env 担当)**: #1〜#3 は1つの環境を組み立てる不可分な
 作業のため、1本のブランチ・1つのPR（`Closes #1, #2, #3`）にまとめる。
 
 - [x] genesis 設定ファイル（genesis.json 等）の作成。バリデーター最小構成・
@@ -70,7 +70,7 @@ GitHub: [milestone](https://github.com/morichikawa/chainviz/milestone/1)
 - [x] ワークベンチコンテナ（Foundry）×1 を同ネットワークに接続
       [#3](https://github.com/morichikawa/chainviz/issues/3)
 
-**検証(chainviz-qa 担当)**: node-env の自己確認ではなく、qa が実際に
+**検証(qa 担当)**: node-env の自己確認ではなく、qa が実際に
 動かして検証した結果でクローズする。
 
 - [x] `docker compose up` でチェーンが起動しブロックが進み続けることを確認
@@ -91,7 +91,7 @@ GitHub: [milestone](https://github.com/morichikawa/chainviz/milestone/2)
 **collector 側と frontend 側は互いに依存しないため並行して進める**。
 それぞれ1本のブランチ・1つのPRにまとめる
 （`issue-7-collector-a-layer` / `issue-10-frontend-a-layer` の想定）。
-完了報告後は `chainviz-tester` → `chainviz-reviewer` → `chainviz-qa` の
+完了報告後は `tester` → `reviewer` → `qa` の
 順に通す。
 
 **collector**:
@@ -204,7 +204,7 @@ GitHub: [milestone](https://github.com/morichikawa/chainviz/milestone/5)
 
 ステップ5(addNode)で「ユニットテストはすべて通っているが実環境では
 動かない」不具合(EL間P2Pが無効でブロックに追従しない。Issue #44/#46)が
-chainviz-qaの手動検証で初めて発覚した。この種の不具合を自動で検出できる
+qaの手動検証で初めて発覚した。この種の不具合を自動で検出できる
 よう、実環境(Docker+collector)を使った結合テストを導入する
 ([#30](https://github.com/morichikawa/chainviz/issues/30)で導入方針を検討)。
 
@@ -297,7 +297,7 @@ TransactionEntity のコントラクト関連フィールド・WalletEntity.toke
 runWorkbenchOperation コマンド・ChainAdapter.subscribeContracts）は設計時に
 実装済みで、このステップの各担当は決定済みの前提として使ってよい。
 
-**UX**（実装着手前に chainviz-ux が設計し、frontend に引き継ぐ）:
+**UX**（実装着手前に ux が設計し、frontend に引き継ぐ）:
 
 - [x] コントラクトカード・定型操作・イベントログ表示のUX設計（操作フロー・
       情報の見せ方・文言。「コントラクトは全ノードで実行される」の伝え方を
@@ -375,7 +375,7 @@ Kurtosisは不採用が確定している(CONCEPT.md未決事項参照)。可視
 DiffEventのnodeLinkActivity・ChainAdapter.subscribeNodeInternals)は設計時に
 実装済みで、各担当は決定済みの前提として使ってよい。
 
-**UX**（実装着手前に chainviz-ux が設計し、frontend に引き継ぐ）:
+**UX**（実装着手前に ux が設計し、frontend に引き継ぐ）:
 
 - [x] D層可視化のUX設計(内部リンクエッジ・活動パルス・同期ステージ・
       mempool内訳の見せ方、表示密度の制御、D層用語の文言。
@@ -730,7 +730,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       docs/worklog/issue-298.md参照)
       [#298](https://github.com/morichikawa/chainviz/issues/298)
 - [x] A〜D層が常時同一キャンバスに共存し情報が読み取りにくい
-      (chainviz-uxが「レイヤーレンズ」方式を設計。既定は全層共存のまま、
+      (uxが「レイヤーレンズ」方式を設計。既定は全層共存のまま、
       ツールバー直下のチップバーでレイヤーを1つ選ぶとその層以外を薄く
       (dim)する単一選択の絞り込みを実装した。HUDパネル・ゴーストカード・
       接続確立中エッジ・新着発光中カードはレンズ対象外(#102/#220の教訓を
@@ -764,7 +764,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
 - [x] 用語集パネル(サイドパネルでの全用語一覧・検索・ジャンプ)が未実装
       (CONCEPT.mdに構想として記載されているが未着手。インラインの
       ホバーポップオーバーのみだと定義文が長い用語が読みにくい。着手時は
-      まずchainviz-uxのUX設計から。Issue #321の汎用サイドパネル機構に
+      まずuxのUX設計から。Issue #321の汎用サイドパネル機構に
       `{kind:"glossary"}`を追加して相乗り。検索(ja/en名・key・現在言語の
       定義)+A〜D層グループ(YAML記載順)+単一展開アコーディオン+関連用語
       ジャンプ+レイヤーレンズ連動のチップを実装。ヘッダーに開閉トグル
@@ -776,13 +776,13 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
 - [x] ERC-721(NFT)の所有関係を可視化する
       (各tokenIdとウォレットが1対1で対応する所有関係は、既存のERC-20残高
       表示・秘密鍵の所有エッジとは異なる概念で未対応。着手時はまず
-      chainviz-designerの設計から)
+      designerの設計から)
       [#315](https://github.com/morichikawa/chainviz/issues/315)
 - [x] ノード間のリクエスト・レスポンスをログとして別タブで監視できるように
       する
       (キャンバスのカード・パルスは「今の状態」を見せるのに適するが、
       時系列に流れるログとして遡って追うことはできない。着手時はまず
-      chainviz-uxのUX設計から。Issue #313(用語集パネル)とパネル機構を
+      uxのUX設計から。Issue #313(用語集パネル)とパネル機構を
       共有できないか検討の余地あり)
       [#317](https://github.com/morichikawa/chainviz/issues/317)
 - [x] ウォレットのtx履歴に各txのnonce値が表示されず送信順序が追いにくい
@@ -796,7 +796,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       [#320](https://github.com/morichikawa/chainviz/issues/320)
 - [x] デプロイされたコントラクトのソースコードを直接見れるようにする
       (現状ABI・カタログ情報のみで、Solidityソース自体は見られない。
-      着手時はまずchainviz-designerの設計から。#313/#317と同様の別パネル
+      着手時はまずdesignerの設計から。#313/#317と同様の別パネル
       UIの共有を検討する余地あり)
       [#321](https://github.com/morichikawa/chainviz/issues/321)
 - [x] slot timeを現実のEthereum値(12秒)に戻す
@@ -817,7 +817,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       [#325](https://github.com/morichikawa/chainviz/issues/325)
 - [x] UI全体に透明感・グラデーションを意識したビジュアルデザインを
       取り入れる
-      (chainviz-uxが「静かな夜のガラス」方針を設計し、chainviz-frontendが
+      (uxが「静かな夜のガラス」方針を設計し、implementer-frontendが
       実装。オーバーレイパネル・ポップオーバー・トーストにすりガラス
       (backdrop-filter)、カード群には縦グラデーション+上端ハイライト、
       背景に淡い色光のラジアルグラデーションを適用。役割別の枠色・エッジ色・
@@ -825,7 +825,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       [#327](https://github.com/morichikawa/chainviz/issues/327)
 - [x] ノード/コンポーネントをドラッグ中にWebSocket更新で位置がガクンと
       ずれる/戻る
-      (chainviz-detectiveが原因を特定: Canvas.tsxのuseEffectが親から渡された
+      (detectiveが原因を特定: Canvas.tsxのuseEffectが親から渡された
       nodesでrfNodesを丸ごと置き換え、ドラッグ中のローカルposition・
       draggingフラグが破棄されていた。preserveMeasuredDimensionsと同系の
       マージ関数preserveDraggingStateを追加し、ドラッグ中ノードのみ
@@ -840,7 +840,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       [#330](https://github.com/morichikawa/chainviz/issues/330)
 - [x] removeWorkbenchがaddWorkbenchで追加したワークベンチに対しても
       「追加されていない」エラーを返すことがある
-      (Issue #319のQA検証中に偶発的に観測。chainviz-detectiveの調査により
+      (Issue #319のQA検証中に偶発的に観測。detectiveの調査により
       Issue #366と同一原因(stableId重複による操作の誤配送)の派生症状と
       判明。#366の修正で解消)
       [#334](https://github.com/morichikawa/chainviz/issues/334)
@@ -861,7 +861,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       #373の修正取り込み後にクリーンスタックで解消を確認)
       [#346](https://github.com/morichikawa/chainviz/issues/346)
 - [x] UI-CMD-07: ワークベンチ削除ボタンがE2E上でstableにならないことがある
-      (Issue #346から分割。chainviz-detectiveが独立した合成環境で原因を
+      (Issue #346から分割。detectiveが独立した合成環境で原因を
       特定: 実際は削除ボタンがビューポート外にありPlaywrightのクリックが
       永久リトライしていた。根本原因はReact Flowの`fitView` propが
       ワールドステート到着前から存在するチェーンリボン1枚だけに対して
@@ -878,7 +878,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       差し戻し修正した)
       [#373](https://github.com/morichikawa/chainviz/issues/373)
 - [x] チェーンリボンの「親ブロック」行ホバー強調が実質使えない
-      (ホバーが約200msで閉じる。Issue #313のUX設計中にchainviz-uxが実測で
+      (ホバーが約200msで閉じる。Issue #313のUX設計中にuxが実測で
       発見。Issue #298の「既知の残課題」で既に言及されていた問題が今回
       顕在化。ポップオーバーをホバー対象タイルのReactツリー子として描く
       既存パターンへ合流し解消。1回目のQAで発見した二重強調(ホバー中
@@ -887,7 +887,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       としてIssue #388へ分離)
       [#351](https://github.com/morichikawa/chainviz/issues/351)
 - [x] ノード間通信ログにRPC呼び出しのレスポンス(成否・所要時間)を追加する
-      (Issue #317第1弾の設計時にchainviz-uxが分割した論点。
+      (Issue #317第1弾の設計時にuxが分割した論点。
       OperationEdgeへのフィールド追加(shared型変更)とロギングプロキシからの
       レスポンス観測(collector変更)を伴うため、フロントのみで完結する
       第1弾からは分離。designer設計→collector/frontend並行実装→テスト強化→
@@ -935,7 +935,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       [#364](https://github.com/morichikawa/chainviz/issues/364)
 - [x] 追加ワークベンチの命名が静的ワークベンチと衝突する
       (コンテナ名409・stableId重複による操作の誤配送)
-      (ユーザーが実際のワークベンチ追加・送金操作で遭遇。chainviz-detective
+      (ユーザーが実際のワークベンチ追加・送金操作で遭遇。detective
       が原因調査済み(docs/worklog/meta.md)。静的ワークベンチがlifecycle
       レジストリから不可視なのに、コンテナ名・service名を占有している
       ことが根本原因。コンテナ名はDocker自身の名前衝突検出(409)を利用した
@@ -946,7 +946,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       [#366](https://github.com/morichikawa/chainviz/issues/366)
 - [x] GlossaryTermのキーボード操作(Space)でpreventDefaultが呼ばれず
       ページスクロールし得る
-      (Issue #313のテスト強化中にchainviz-testerが発見した軽微なa11y
+      (Issue #313のテスト強化中にtesterが発見した軽微なa11y
       問題。`role="button"`を持つ`<span>`でSpaceを押すとブラウザ既定の
       ページスクロールが起きうる。`GlossaryTerm.tsx`のSpace/Enter
       ハンドラにpreventDefault()を追加して解消。テスト強化・レビュー・
@@ -1020,7 +1020,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       TxLifecyclePopoverで説明済みだが「検証」プロセス自体(誰が・どう
       検証するか)はUIに無く、collectorもecrecoverでの署名者復元は
       していない。PoSのattestation(投票・証明)も可視化対象外。着手時は
-      まずchainviz-uxによるUX設計を先行させ、Issue #401と一括して検討。
+      まずuxによるUX設計を先行させ、Issue #401と一括して検討。
       `@noble/curves`によるsecp256k1署名・ecrecoverの実計算を
       `packages/frontend/src/crypto-demo/`(Issue #401基盤の再利用)に
       実装し、送金フォーム・TxLifecyclePopover経由でなりすまし体験
@@ -1082,9 +1082,9 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
       カード本体にtxpoolの手がかりが無い・InfraPopover内でtxpool行が
       同期ステージ10行の下に埋もれている・MempoolPanelの「ノード別
       txpool」欄が実際のノードカードと視覚的に結び付いていない、の3点を
-      chainviz-uxが特定しUX設計をまとめた。shared型変更・collector変更は
+      uxが特定しUX設計をまとめた。shared型変更・collector変更は
       不要。着手時はUX設計(docs/worklog/issue-408.md)に沿って
-      chainviz-frontendが実装)
+      implementer-frontendが実装)
       [#408](https://github.com/morichikawa/chainviz/issues/408)
 - [ ] ブロックチェーンに対する一般的な攻撃手法を理解できるようにする
       (ユーザーからの要望。designerが①グロッサリー解説+既存可視化との
@@ -1169,7 +1169,7 @@ pnpm test`(pre-push フックの対象)には UI 層テストが混入しない
   管理し、まとめての更新はしない）
 - ステップ完了時に sync-docs スキルで docs/ を確認する
 - 各 Phase が単体で「動くデモ」になることを優先し、先の Phase のための
-  先回り実装をしない（CLAUDE.md 参照）
+  先回り実装をしない（AGENTS.md 参照）
 - ステップ 10 以降、UI に見える機能を実装するステップには
   「`packages/e2e/SCENARIOS.md` への UI シナリオ追記 + Playwright テストの
   実装」のチェックボックスを含める（2026-07-08 ユーザー指示「これからも

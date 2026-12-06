@@ -6,7 +6,7 @@ collector から受け取ったワールドステートを React Flow の無限�
 ## 役割と境界
 
 - collector と **WebSocket でのみ**通信する(接続先は `VITE_COLLECTOR_URL`。
-  ビルド時埋め込み)。Docker やノードの API には直接触れない(CLAUDE.md
+  ビルド時埋め込み)。Docker やノードの API には直接触れない(AGENTS.md
   「境界を崩さない」)
 - チェーン依存の生の文字列(RPC メソッド名・同期ステージ名・ノード役割
   など)の解釈・表示は `src/chain-profiles/<chainName>/` の表現セットに

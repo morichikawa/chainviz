@@ -9,12 +9,12 @@ frontend へ配信するバックエンド。frontend からの操作コマン�
 - 「ノード環境 → Collector → GUI フロント」の一方向依存の**中間層**。
   Docker Engine API・ノードの各種 API(JSON-RPC / Beacon API / Prometheus
   メトリクス)に触れてよいのはこのパッケージだけ。frontend は必ずここを
-  経由する(CLAUDE.md「境界を崩さない」)
+  経由する(AGENTS.md「境界を崩さない」)
 - チェーン固有のロジック(RPC メソッド名・レスポンスの正規化)は
   `src/adapters/<chainName>/` の中に閉じ込める。store・server・commands には
   チェーン非依存の型(`@chainviz/shared`)だけを流す
 - 新チェーン対応は `src/adapters/<newChain>/` の新規追加で行い、既存の
-  ethereum アダプタには手を入れない(CLAUDE.md「チェーンプロファイル単位で
+  ethereum アダプタには手を入れない(AGENTS.md「チェーンプロファイル単位で
   増やす」)
 - **依存**: `@chainviz/shared`・dockerode・viem・ws
 
