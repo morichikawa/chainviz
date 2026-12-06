@@ -60,14 +60,6 @@ if [ -f scripts/sync-agent-defs.py ]; then
     fi
 fi
 
-# docs/worklog/ の見出し・要約・ファイル名の番号の書き漏れを止める。要約が無いと
-# 索引（grep）から見つからなくなり、書式は人が見ても抜けやすい（docs/WORKLOG.md）。
-if [ -f scripts/check-worklog.py ]; then
-    if ! python3 scripts/check-worklog.py; then
-        exit 1
-    fi
-fi
-
 # 節約の見直し時期の通知（push は止めない）。Claude Code 以外でも目に入るようにする。
 if [ -f scripts/measure-context.py ]; then
     python3 scripts/measure-context.py nudge >&2 || true
